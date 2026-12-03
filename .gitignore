@@ -1,0 +1,10 @@
+# Generated build files
+/build/
+
+# Compiled binaries and object files
+*.o
+*.exe
+
+# IDE-specific files
+.vscode/
+.vs/
