@@ -27,3 +27,14 @@ The project has a modular two-source-file application, Make and CMake build conf
 Verification scope: The checks above were performed manually. Automated tests and fault-injection tests have not yet been implemented.
 Next Milestone – Phase 2: Linux Process Supervision
 Develop an initial supervisor that starts a separate application process, observes its lifecycle, and detects its termination. Build and debugging workflows from Phase 1 will be reused.
+
+**Completed: Linux process fundamentals**
+
+- Started and inspected Linux processes.
+- Examined PID, PPID and process states (`R`, `S`) using `/proc`.
+- Verified the parent-child relationship between Bash and the application.
+- Understood zombie processes and the need to reap terminated children.
+- Examined process exit status using Bash `wait` and `$?`.
+- Terminated a process using `SIGTERM` and verified exit status `143`.
+
+**Next:** Implement a basic supervisor using `fork()`, `exec()` and `waitpid()`.
