@@ -38,3 +38,23 @@ Develop an initial supervisor that starts a separate application process, observ
 - Terminated a process using `SIGTERM` and verified exit status `143`.
 
 **Next:** Implement a basic supervisor using `fork()`, `exec()` and `waitpid()`.
+
+Phase 2 – Linux Process Management
+Status: In progress
+2026-12-09 – Process Inspection and Initial Supervisor
+Implemented
+- Added src/supervisor.cpp and a separate CMake executable target, supervisor.
+- Used fork() to create a child process and execl() to replace its program image with ./build/app.
+- Used blocking waitpid() to reap the child and retrieve its termination status.
+- Added status handling for normal termination (WIFEXITED, WEXITSTATUS) and signal termination (WIFSIGNALED, WTERMSIG).
+- Included basic error checks for fork(), waitpid(), and failed execl().
+Verified
+- Inspected PID, PPID and process states via /proc, including R and S while running the heartbeat application.
+- Confirmed the Bash parent-child relationship and examined exit status, signals and zombie-process semantics.
+- Successfully built both app and supervisor using CMake.
+- Confirmed that the child PID from fork() matches the PID returned by waitpid().
+- Confirmed normal exit codes 0 and 7, and signal termination with SIGTERM (signal 15).
+- Ran the supervisor end-to-end: ten heartbeat outputs from app, followed by exit code 0.
+Next
+
+Extend supervision with more robust wait/error handling and controlled process termination. Multiple-process management and application-level heartbeat monitoring are not yet implemented.
