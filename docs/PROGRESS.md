@@ -102,3 +102,29 @@ Extend supervision with more robust wait/error handling and controlled process t
 
 Implement controlled shutdown on `SIGTERM` directed at the supervisor: propagate termination to its child, collect the termination status, and exit predictably. Begin with a short review of earlier concepts.
 
+## 2026-12-17 – Phase 2: Supervisor Signal Handling and Controlled Shutdown
+
+**Session 2 – Completed**
+
+### Implemented
+- Added a `SIGCHLD` handler using `sigaction()`.
+- Implemented signal masking with `sigprocmask()`.
+- Blocked `SIGTERM` and `SIGCHLD` during supervisor state evaluation.
+- Replaced blocking `waitpid()` with `waitpid(..., WNOHANG)`.
+- Integrated `sigsuspend()` for event-driven waiting.
+- Preserved the process states `RUNNING`, `S_DOWN_IN_PROGRESS`, and `FINISHED`.
+- Added error handling for `sigprocmask()`.
+
+### Verified
+- **Normal termination:** Application completed all 10 heartbeats. Supervisor reported exit code `0`.
+- **Controlled shutdown:** Supervisor received `SIGTERM`. Application terminated after heartbeat 6. Supervisor reported termination by signal `15`.
+- **SIGUSR1 handling:** Confirmed that the supervisor continues execution without initiating shutdown.
+
+### Design Decisions
+- Signal handlers perform minimal operations.
+- Signal masking and `sigsuspend()` prevent the race condition between state evaluation and blocking.
+- Child termination is verified using `waitpid()`.
+- Signals are blocked in the parent after `fork()` to avoid passing the modified signal mask to the application.
+
+### Next
+**Phase 2 – Session 3:** Failure scenarios, robustness improvements, and additional tests.
